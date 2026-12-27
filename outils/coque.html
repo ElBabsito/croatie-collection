@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Croatie Collection</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b2340">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Croatie">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="polices/polices.css">
+__STYLES__
+<style data-code>body{padding-top:env(safe-area-inset-top)}.scene{min-height:calc(100svh - 24px)}#reseau p{margin:0;font-size:17px;max-width:30ch}#reseau,#album,#depart{justify-content:center}</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"><div class="soleil"></div><div class="mer"></div></div>
+__CODE__
+<section class="scene" id="depart"><img src="icones/icone.svg" alt=""><h1>Croatie Collection</h1></section>
+<section class="scene" id="album" hidden>
+  <img src="icones/icone.svg" alt="">
+  <h2>Ton album est ouvert !</h2>
+  <p>Le code est retenu sur ce téléphone.</p>
+</section>
+<section class="scene" id="reseau" hidden>
+  <h1>Pas de réseau</h1>
+  <p>L'album n'a pas pu se charger. Vérifie ta connexion, puis réessaie.</p>
+  <button class="or" type="button" id="encore">Réessayer</button>
+</section>
+<script>
+(()=>{
+"use strict";
+const C=__CONFIG__;
+const $=i=>document.getElementById(i), CLE='croatie-cle', attendre=ms=>new Promise(r=>setTimeout(r,ms));
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const mots=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+let memoire=null, occupe=false;
+const lire=()=>{try{return localStorage.getItem(CLE)||memoire}catch(e){return memoire}};
+const garder=v=>{memoire=v;try{v?localStorage.setItem(CLE,v):localStorage.removeItem(CLE)}catch(e){}};
+const montrer=id=>{for(const s of ['code','depart','album','reseau'])$(s).hidden=s!==id;scrollTo(0,0)};
+
+/* Chiffrement : AES-256-GCM. La clé des fichiers est elle-même chiffrée avec les 5 mots (PBKDF2). */
+const importer=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+const ouvrirBloc=(k,o)=>crypto.subtle.decrypt({name:'AES-GCM',iv:o.subarray(0,12)},k,o.subarray(12));
+async function cleDepuisCode(m){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(m.join(' ')),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(C.sel),iterations:C.tours},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new Uint8Array(await ouvrirBloc(k,b64(C.cle)));   // échoue si un mot est faux
+}
+/* Les fichiers restent chiffrés dans la mémoire du téléphone ; ils servent aussi hors ligne. */
+let coffre=null;
+async function prendre(nom){
+  if(coffre===null){try{coffre=await caches.open('croatie-fichiers')}catch(e){coffre=false}}
+  if(coffre){const r=await coffre.match(nom);if(r)return new Uint8Array(await r.arrayBuffer())}
+  const r=await fetch(nom); if(!r.ok)throw new Error('reseau');
+  if(coffre){try{await coffre.put(nom,r.clone())}catch(e){}}
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function chargerJeu(brut){
+  const cle=await importer(brut), o=await prendre(C.jeu);
+  let clair; try{clair=await ouvrirBloc(cle,o)}catch(e){if(coffre)await coffre.delete(C.jeu);throw new Error('cle')}
+  return {cle,jeu:JSON.parse(new TextDecoder().decode(clair))};
+}
+function photos(cle,liste){
+  const url={}, encours={}, file=[], tous=Object.keys(liste); let actifs=0, essais={};
+  const VIDE='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#26507e"/></svg>');
+  const poser=f=>{for(const a of ['src','href','poster'])document.querySelectorAll(`[${a}$="#${f}"]`).forEach(e=>e.setAttribute(a,url[f]))};
+  const demander=(f,vite)=>{
+    if(encours[f]){if(vite&&!encours[f].parti){const i=file.indexOf(f);if(i>0){file.splice(i,1);file.unshift(f)}}return encours[f].p}
+    let ok;const p=new Promise(r=>ok=r);encours[f]={p,ok,parti:false};vite?file.unshift(f):file.push(f);avancer();return p};
+  const avancer=()=>{while(actifs<5&&file.length){const f=file.shift();actifs++;encours[f].parti=true;tirer(f).finally(()=>{actifs--;avancer()})}};
+  const tirer=async f=>{
+    try{const d=await ouvrirBloc(cle,await prendre(liste[f]));url[f]=URL.createObjectURL(new Blob([d],{type:f.endsWith('.mp4')?'video/mp4':'image/jpeg'}));poser(f);encours[f].ok()}
+    catch(e){encours[f].parti=false;essais[f]=(essais[f]||0)+1;setTimeout(()=>{file.push(f);avancer()},Math.min(30000,2000*essais[f]))}};
+  return {
+    url(f){if(url[f])return url[f];if(!liste[f])return f;demander(f,true);return (f.endsWith('.mp4')?'data:video/mp4,':VIDE)+'#'+f},
+    prets:(l,max)=>Promise.race([Promise.all(l.map(f=>url[f]?0:demander(f,true))),attendre(max)]),
+    tout(){if(!(navigator.connection&&navigator.connection.saveData))tous.forEach(f=>demander(f,false))}
+  };
+}
+function lancer({cle,jeu}){
+  document.querySelectorAll('style[data-code]').forEach(s=>s.remove());
+  const s=document.createElement('style');s.textContent=jeu.css;document.head.append(s);
+  document.body.className='';document.body.innerHTML=jeu.html;
+  window.PHOTOS=photos(cle,jeu.fichiers);
+  const j=document.createElement('script');j.textContent=jeu.js;document.body.append(j);
+  setTimeout(()=>window.PHOTOS.tout(),1500);
+  setTimeout(async()=>{ // ménage des anciennes versions
+    if(!coffre)return;const bons=new Set([C.jeu,...Object.values(jeu.fichiers)].map(n=>new URL(n,location.href).href));
+    for(const r of await coffre.keys())if(!bons.has(r.url))coffre.delete(r)},20000);
+}
+async function demarrer(){
+  const k=lire(); if(!k){montrer('code');return}
+  montrer('depart');
+  try{const [r]=await Promise.all([chargerJeu(b64(k)),attendre(900)]);lancer(r)}
+  catch(e){if(e.message==='cle'){garder(null);montrer('code')}else montrer('reseau')}
+}
+const dire=(t,non)=>{$('msg').textContent=t;$('msg').className=non?'non':''};
+const compter=()=>{const n=mots($('mots').value).length;$('carte').classList.remove('rate');dire(!n?'On te le demande une seule fois.':n<5?n+(n>1?' mots':' mot')+' sur 5':n===5?'Les 5 mots y sont, tu peux poster !':'Il y a '+n+' mots, il en faut 5.')};
+$('mots').addEventListener('input',compter);
+$('mots').addEventListener('focus',()=>document.body.classList.add('tape'));
+$('mots').addEventListener('blur',()=>setTimeout(()=>document.body.classList.remove('tape'),250));
+$('mots').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('form').requestSubmit()}});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault(); if(occupe)return;
+  const m=mots($('mots').value), c=$('carte');
+  if(m.length!==5){dire(m.length<5?'Il manque '+(5-m.length)+(m.length===4?' mot.':' mots.'):'Il y a '+m.length+' mots, il en faut 5.',true);return}
+  occupe=true; $('mots').blur(); c.classList.remove('rate'); dire('La carte est en route…'); await attendre(30);
+  let brut; try{brut=await cleDepuisCode(m)}catch(x){
+    void c.offsetWidth;c.classList.add('rate');dire("Ce n'est pas le bon code. Vérifie les 5 mots et réessaie.",true);await attendre(700);occupe=false;return}
+  garder(btoa(String.fromCharCode(...brut)));
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
+  const charge=chargerJeu(brut).then(r=>({r}),x=>({x}));
+  dire('Bon code !'); c.classList.add('bon'); await attendre(450); c.classList.add('vole'); await attendre(1800);
+  montrer('album'); const [f]=await Promise.all([charge,attendre(1700)]);
+  if(f.r)lancer(f.r);else montrer('reseau');
+});
+$('encore').onclick=demarrer;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+demarrer();
+})();
+</script>
+</body>
+</html>

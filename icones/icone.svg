@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa3d0"/><stop offset="1" stop-color="#12507f"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3f8f"/><stop offset=".45" stop-color="#f0605a"/><stop offset="1" stop-color="#ffc857"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa9bd"/><stop offset="1" stop-color="#0b4a70"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#ffc443"/><stop offset="1" stop-color="#df8b05"/></linearGradient>
+<clipPath id="back"><rect x="158" y="106" width="196" height="286" rx="22"/></clipPath>
+<clipPath id="art"><rect x="172" y="112" width="192" height="276" rx="14"/></clipPath>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="214" fill="#8fdcf0" opacity=".26"/>
+<g transform="rotate(-15 256 330)">
+<rect x="149" y="97" width="214" height="304" rx="30" fill="#fff"/>
+<g clip-path="url(#back)"><rect x="158" y="106" width="196" height="286" fill="#fff"/>
+<path fill="#e63946" d="M158 106h49v48h-49zM256 106h49v48h-49zM207 154h49v48h-49zM305 154h49v48h-49zM158 202h49v48h-49zM256 202h49v48h-49zM207 250h49v48h-49zM305 250h49v48h-49zM158 298h49v48h-49zM256 298h49v48h-49zM207 346h49v48h-49zM305 346h49v48h-49z"/></g>
+</g>
+<g transform="rotate(7 268 256)">
+<rect x="150" y="98" width="236" height="314" rx="32" fill="#04152b" opacity=".35"/>
+<rect x="154" y="94" width="228" height="312" rx="30" fill="url(#gold)"/>
+<g clip-path="url(#art)">
+<rect x="172" y="112" width="192" height="170" fill="url(#sky)"/>
+<circle cx="268" cy="258" r="54" fill="#fff0c2"/>
+<path d="M172 262 C196 234 214 240 232 262 V284 H172Z" fill="#4a2f68"/>
+<path d="M304 264 C326 240 344 232 364 238 V284 H304Z" fill="#4a2f68"/>
+<rect x="172" y="262" width="192" height="130" fill="url(#sea)"/>
+<path d="M252 362h50M196 376h44" stroke="#fff0c2" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+<path d="M262 184 V312 H206 C214 268 236 218 262 184Z" fill="#fff"/>
+<path d="M274 206 C300 240 316 278 320 312 H274Z" fill="#ffe3a0"/>
+<path d="M196 322 H336 C330 344 314 354 294 354 H234 C214 354 202 342 196 322Z" fill="#e63946"/>
+<path d="M196 322 H336 L333 331 H199Z" fill="#fff"/>
+</g>
+</g>
+</svg>

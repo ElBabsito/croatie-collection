@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Croatie Collection</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b2340">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Croatie">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="polices/polices.css">
+<style data-code>
+:root{color-scheme:dark;--nuit:#0b2340;--or:#ffb627;--rouge:#e63946;--papier:#fbf3e0}
+*{box-sizing:border-box;min-width:0}
+html{background:#0a2547}
+body{margin:0;color:#fff;font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+h1,h2,button{font-family:Fredoka,sans-serif;font-weight:600}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#071630 0,#0f2e55 28%,#26507e 52%,#7a6a93 63%,#e69a7f 70%,#f6c58d 73%)}
+.soleil{position:absolute;left:78%;top:73%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffd38a 28%,#ff9f6e55 52%,#ff9f6e00 70%)}
+.mer{position:absolute;inset:73% 0 0;background:linear-gradient(180deg,#2c5f8c,#163f68 40%,#0a2547)}
+.scene{max-width:440px;min-height:calc(100svh - 150px);margin:0 auto;padding:44px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+h1{margin:0;font-size:32px;line-height:1.05}
+.or{width:100%;max-width:340px;height:54px;border:0;border-radius:14px;font-size:19px;color:#0b1b2e;background:linear-gradient(180deg,#ffe08a,var(--or));box-shadow:0 6px 0 #c9850a,0 12px 22px #0006}
+.or:active{transform:translateY(3px);box-shadow:0 3px 0 #c9850a}
+.tape h1{display:none}.tape .scene{padding-top:16px;gap:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style data-code>
+.cadre{width:100%;max-width:340px;perspective:900px}
+.carte{position:relative;padding:18px 20px 20px;background:var(--papier);color:#1d3a5c;border-radius:8px;box-shadow:0 16px 30px #0007;transform:rotate(-2deg);text-align:left}
+.haut{display:flex;justify-content:space-between;gap:10px}
+.haut p{margin:6px 0 0;font:700 30px/1.05 Caveat,cursive}
+.timbre{flex:none;align-self:flex-start;padding:5px;background:#fff;outline:2px dashed #c9b68e;transform:rotate(4deg)}
+.timbre img{display:block;width:68px;height:68px}
+.carte label{display:block;margin:12px 0 2px;font-size:15px;font-weight:800}
+textarea{display:block;width:100%;height:108px;border:0;padding:0 4px;resize:none;overflow:hidden;border-radius:4px;color:#b3202e;font:700 34px/54px Caveat,cursive;background:repeating-linear-gradient(180deg,#0000 0 50px,#8fa6bd 50px 52px,#0000 52px 54px)}
+textarea:focus{outline:2px solid #1590b0;outline-offset:4px}
+textarea::placeholder{color:#75839a}
+.damier{height:12px;margin-top:14px;border-radius:3px;background:repeating-conic-gradient(var(--rouge) 0 25%,#fff 0 50%) 0 0/12px 12px}
+.tampon{position:absolute;pointer-events:none;opacity:0;font:700 22px/1.1 Fredoka,sans-serif;text-align:center}
+.retour{left:50%;top:24%;width:250px;margin:-34px -125px;padding:9px;border:5px double #c4202f;border-radius:8px;color:#c4202f;background:#fbf3e0f2;transform:rotate(-8deg)}
+.poste{right:62px;top:14px;width:104px;height:104px;display:grid;place-items:center;border:4px double #164a78;border-radius:50%;color:#164a78;background:#fbf3e0e8;font-size:18px;transform:rotate(-14deg)}
+.rate .retour{opacity:1;animation:coup .3s cubic-bezier(.3,1.6,.6,1)}
+.rate{animation:secoue .45s .22s}
+.bon .poste{opacity:1;animation:coup .3s cubic-bezier(.3,1.6,.6,1)}
+.vole{animation:vole 1.25s .55s cubic-bezier(.5,-.25,.8,.6) forwards}
+@keyframes coup{from{opacity:0;scale:2.4}}
+@keyframes secoue{20%{transform:translateX(-10px) rotate(-5deg)}45%{transform:translateX(9px) rotate(1deg)}70%{transform:translateX(-6px) rotate(-3deg)}}
+@keyframes vole{35%{transform:translate(-14px,20px) rotate(-7deg) scale(.94)}100%{transform:translate(38vw,16vh) rotate(24deg) rotateY(50deg) scale(.04);opacity:.2}}
+#msg{min-height:46px;margin:0;font-size:16px;text-wrap:balance}
+#msg.non{align-self:center;min-height:0;padding:8px 16px;border-radius:14px;background:var(--nuit);font-weight:800}
+</style>
+<style data-code>
+#album img{width:min(62vw,250px);border-radius:24%;box-shadow:0 18px 36px #0008;animation:arrive .7s cubic-bezier(.2,.9,.3,1.3)}
+#album,#depart{justify-content:center}
+#album h2{margin:0;font-size:32px;line-height:1.1}
+#album p{margin:0;font-size:17px;max-width:32ch}
+#depart img{width:120px;border-radius:24%}
+@keyframes arrive{from{transform:translateY(60px) scale(.5);opacity:0}}
+</style>
+<style data-code>body{padding-top:env(safe-area-inset-top)}.scene{min-height:calc(100svh - 24px)}#reseau p{margin:0;font-size:17px;max-width:30ch}#reseau,#album,#depart{justify-content:center}</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"><div class="soleil"></div><div class="mer"></div></div>
+<main class="scene" id="code" hidden>
+  <h1>Croatie Collection</h1>
+  <form class="cadre" id="form">
+    <div class="carte" id="carte">
+      <div class="haut"><p>Chère famille,<br>quel est le&nbsp;code&nbsp;?</p><div class="timbre"><img src="icones/icone.svg" alt="Timbre : une carte dorée avec un voilier"></div></div>
+      <label for="mots">Les 5 mots, séparés par un espace</label>
+      <textarea id="mots" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="écris ici…"></textarea>
+      <div class="damier"></div>
+      <div class="tampon retour" aria-hidden="true">Retour à l'envoyeur</div>
+      <div class="tampon poste" aria-hidden="true">Dobro<br>došli !</div>
+    </div>
+  </form>
+  <button class="or" id="poster" form="form">Poster la carte</button>
+  <p id="msg" role="status">On te le demande une seule fois.</p>
+</main>
+<section class="scene" id="depart"><img src="icones/icone.svg" alt=""><h1>Croatie Collection</h1></section>
+<section class="scene" id="album" hidden>
+  <img src="icones/icone.svg" alt="">
+  <h2>Ton album est ouvert !</h2>
+  <p>Le code est retenu sur ce téléphone.</p>
+</section>
+<section class="scene" id="reseau" hidden>
+  <h1>Pas de réseau</h1>
+  <p>L'album n'a pas pu se charger. Vérifie ta connexion, puis réessaie.</p>
+  <button class="or" type="button" id="encore">Réessayer</button>
+</section>
+<script>
+(()=>{
+"use strict";
+const C={"sel": "g4jjXoRuSp24qx+wNdvSoA==", "tours": 600000, "cle": "tSK+XUhFfRec7sSjhQ1faolUUJKOd2ef4hmaM5UhKbN+9o4O9Z1TOOo6ru0uVkJfSTqvwIhC9Pi3Dzi5", "jeu": "f/c103ed0e57b88364b40e.bin", "sources": "f/da93bb9e132d5e93428d.bin"};
+const $=i=>document.getElementById(i), CLE='croatie-cle', attendre=ms=>new Promise(r=>setTimeout(r,ms));
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const mots=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+let memoire=null, occupe=false;
+const lire=()=>{try{return localStorage.getItem(CLE)||memoire}catch(e){return memoire}};
+const garder=v=>{memoire=v;try{v?localStorage.setItem(CLE,v):localStorage.removeItem(CLE)}catch(e){}};
+const montrer=id=>{for(const s of ['code','depart','album','reseau'])$(s).hidden=s!==id;scrollTo(0,0)};
+
+/* Chiffrement : AES-256-GCM. La clé des fichiers est elle-même chiffrée avec les 5 mots (PBKDF2). */
+const importer=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+const ouvrirBloc=(k,o)=>crypto.subtle.decrypt({name:'AES-GCM',iv:o.subarray(0,12)},k,o.subarray(12));
+async function cleDepuisCode(m){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(m.join(' ')),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(C.sel),iterations:C.tours},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new Uint8Array(await ouvrirBloc(k,b64(C.cle)));   // échoue si un mot est faux
+}
+/* Les fichiers restent chiffrés dans la mémoire du téléphone ; ils servent aussi hors ligne. */
+let coffre=null;
+async function prendre(nom){
+  if(coffre===null){try{coffre=await caches.open('croatie-fichiers')}catch(e){coffre=false}}
+  if(coffre){const r=await coffre.match(nom);if(r)return new Uint8Array(await r.arrayBuffer())}
+  const r=await fetch(nom); if(!r.ok)throw new Error('reseau');
+  if(coffre){try{await coffre.put(nom,r.clone())}catch(e){}}
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function chargerJeu(brut){
+  const cle=await importer(brut), o=await prendre(C.jeu);
+  let clair; try{clair=await ouvrirBloc(cle,o)}catch(e){if(coffre)await coffre.delete(C.jeu);throw new Error('cle')}
+  return {cle,jeu:JSON.parse(new TextDecoder().decode(clair))};
+}
+function photos(cle,liste){
+  const url={}, encours={}, file=[], tous=Object.keys(liste); let actifs=0, essais={};
+  const VIDE='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#26507e"/></svg>');
+  const poser=f=>{for(const a of ['src','href','poster'])document.querySelectorAll(`[${a}$="#${f}"]`).forEach(e=>e.setAttribute(a,url[f]))};
+  const demander=(f,vite)=>{
+    if(encours[f]){if(vite&&!encours[f].parti){const i=file.indexOf(f);if(i>0){file.splice(i,1);file.unshift(f)}}return encours[f].p}
+    let ok;const p=new Promise(r=>ok=r);encours[f]={p,ok,parti:false};vite?file.unshift(f):file.push(f);avancer();return p};
+  const avancer=()=>{while(actifs<5&&file.length){const f=file.shift();actifs++;encours[f].parti=true;tirer(f).finally(()=>{actifs--;avancer()})}};
+  const tirer=async f=>{
+    try{const d=await ouvrirBloc(cle,await prendre(liste[f]));url[f]=URL.createObjectURL(new Blob([d],{type:f.endsWith('.mp4')?'video/mp4':'image/jpeg'}));poser(f);encours[f].ok()}
+    catch(e){encours[f].parti=false;essais[f]=(essais[f]||0)+1;setTimeout(()=>{file.push(f);avancer()},Math.min(30000,2000*essais[f]))}};
+  return {
+    url(f){if(url[f])return url[f];if(!liste[f])return f;demander(f,true);return (f.endsWith('.mp4')?'data:video/mp4,':VIDE)+'#'+f},
+    prets:(l,max)=>Promise.race([Promise.all(l.map(f=>url[f]?0:demander(f,true))),attendre(max)]),
+    tout(){if(!(navigator.connection&&navigator.connection.saveData))tous.forEach(f=>demander(f,false))}
+  };
+}
+function lancer({cle,jeu}){
+  document.querySelectorAll('style[data-code]').forEach(s=>s.remove());
+  const s=document.createElement('style');s.textContent=jeu.css;document.head.append(s);
+  document.body.className='';document.body.innerHTML=jeu.html;
+  window.PHOTOS=photos(cle,jeu.fichiers);
+  const j=document.createElement('script');j.textContent=jeu.js;document.body.append(j);
+  setTimeout(()=>window.PHOTOS.tout(),1500);
+  setTimeout(async()=>{ // ménage des anciennes versions
+    if(!coffre)return;const bons=new Set([C.jeu,...Object.values(jeu.fichiers)].map(n=>new URL(n,location.href).href));
+    for(const r of await coffre.keys())if(!bons.has(r.url))coffre.delete(r)},20000);
+}
+async function demarrer(){
+  const k=lire(); if(!k){montrer('code');return}
+  montrer('depart');
+  try{const [r]=await Promise.all([chargerJeu(b64(k)),attendre(900)]);lancer(r)}
+  catch(e){if(e.message==='cle'){garder(null);montrer('code')}else montrer('reseau')}
+}
+const dire=(t,non)=>{$('msg').textContent=t;$('msg').className=non?'non':''};
+const compter=()=>{const n=mots($('mots').value).length;$('carte').classList.remove('rate');dire(!n?'On te le demande une seule fois.':n<5?n+(n>1?' mots':' mot')+' sur 5':n===5?'Les 5 mots y sont, tu peux poster !':'Il y a '+n+' mots, il en faut 5.')};
+$('mots').addEventListener('input',compter);
+$('mots').addEventListener('focus',()=>document.body.classList.add('tape'));
+$('mots').addEventListener('blur',()=>setTimeout(()=>document.body.classList.remove('tape'),250));
+$('mots').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('form').requestSubmit()}});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault(); if(occupe)return;
+  const m=mots($('mots').value), c=$('carte');
+  if(m.length!==5){dire(m.length<5?'Il manque '+(5-m.length)+(m.length===4?' mot.':' mots.'):'Il y a '+m.length+' mots, il en faut 5.',true);return}
+  occupe=true; $('mots').blur(); c.classList.remove('rate'); dire('La carte est en route…'); await attendre(30);
+  let brut; try{brut=await cleDepuisCode(m)}catch(x){
+    void c.offsetWidth;c.classList.add('rate');dire("Ce n'est pas le bon code. Vérifie les 5 mots et réessaie.",true);await attendre(700);occupe=false;return}
+  garder(btoa(String.fromCharCode(...brut)));
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
+  const charge=chargerJeu(brut).then(r=>({r}),x=>({x}));
+  dire('Bon code !'); c.classList.add('bon'); await attendre(450); c.classList.add('vole'); await attendre(1800);
+  montrer('album'); const [f]=await Promise.all([charge,attendre(1700)]);
+  if(f.r)lancer(f.r);else montrer('reseau');
+});
+$('encore').onclick=demarrer;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+demarrer();
+})();
+</script>
+</body>
+</html>

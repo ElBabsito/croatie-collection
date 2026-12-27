@@ -1,0 +1,9 @@
+secret/
+sources/
+photos/
+*.jpg
+*.jpeg
+*.mp4
+*.key
+code.txt
+__pycache__/
