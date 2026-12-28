@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Essai</title>
+<style>body{margin:0;padding:24px 18px;background:#0b2340;color:#fff;font:600 16px/1.5 system-ui,sans-serif}ul{list-style:none;padding:0}li{padding:7px 0;border-bottom:1px solid #ffffff22}#bilan{font-size:20px}</style></head>
+<body><h1>Essai de la sauvegarde</h1><p id="bilan">Ouverture…</p><ul id="liste"></ul>
+<script>(async()=>{const B=document.getElementById('bilan');try{
+const k=localStorage.getItem('croatie-cle');if(!k){B.textContent="Ouvre d'abord le jeu sur ce téléphone et tape le code famille.";return}
+const C=JSON.parse((await(await fetch('./',{cache:'no-store'})).text()).match(/const C=(\{.*?\});/)[1]),u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const o=new Uint8Array(await(await fetch(C.essai)).arrayBuffer()),c=await crypto.subtle.importKey('raw',u(k),'AES-GCM',false,['decrypt']);
+const s=document.createElement('script');s.textContent=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.subarray(0,12)},c,o.subarray(12)));document.body.append(s)
+}catch(e){B.textContent="L'essai n'a pas pu s'ouvrir. Vérifie le réseau, puis recharge la page."}})()</script></body></html>

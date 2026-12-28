@@ -28,11 +28,18 @@ t=rempl(t,'let CARDS = BASE.slice();','BASE.forEach(c=>{const f=c.img,v=c.video;
 t=rempl(t,'setTimeout(()=>startStack(cards),950);','Promise.all([wait(950),PHOTOS.prets(cards.map(c=>c._f),6000)]).then(()=>startStack(cards));')
 t=rempl(t,'<div class="badge"></div>','<img class="badge" src="icones/icone.svg" alt="" style="background:none;border:0">') if '--icone' in sys.argv else t
 t=re.sub(r'<button class="btn ghost sm" id="skip"[^>]*>.*?</button>','',t); a=t.index('if(SKIP){'); z=t.index('if(TEST){',a); t=t[:a]+t[z:]
+# --- sauvegarde en ligne (la clé des albums reste dans les sources chiffrées)
+nu={x:lire(f'{S}/nuage.{x}') for x in ('js','css','html')}; ca=lire(f'{S}/cle-albums.txt').strip(); assert len(ca)==48
+t=rempl(t,'</style>',nu['css']+'</style>'); t=rempl(t,'<div class="toast" id="toast"></div>',nu['html']+'<div class="toast" id="toast"></div>')
+t=rempl(t,'<i id="pb" style="width:0"></i></div>','<i id="pb" style="width:0"></i></div><div class="nu-etat" id="nuEtat"></div>')
+t=rempl(t,'<div class="legend"><h3>Tes stats</h3>','<div class="legend"><h3>Ma sauvegarde</h3><div id="nuInfos"></div></div>\n    <div class="legend"><h3>Tes stats</h3>')
+t=rempl(t,'updateProg();\n</script>','updateProg();\n'+nu['js'].replace('__CLE_ALBUMS__',ca)+'</script>')
 css=t[t.index('<style>')+7:t.index('</style>')]; corps=t[t.index('<body>')+6:t.index('<script>')]; js=t[t.index('<script>')+8:t.index('</script>')]
 assert '__' not in re.sub(r'__proto__','',js) or not re.search(r'__[A-Z0-9]+__',js)
 jeu=chiffrer(J({'css':css,'html':corps,'js':js,'fichiers':fich}).encode(),b'jeu')
 # sources, chiffrées elles aussi, pour pouvoir reprendre le travail avec le seul code
-src=chiffrer(J({f:lire(f'{S}/{f}') for f in ('template-feux-artifice.html','data/cards.json','data/series.json','data/marqueurs.json','ecran.html','icone.svg')}).encode(),b'sources')
+src=chiffrer(J({f:lire(f'{S}/{f}') for f in ('template-feux-artifice.html','data/cards.json','data/series.json','data/marqueurs.json','ecran.html','icone.svg','nuage.js','nuage.css','nuage.html','cle-albums.txt','essai.js')}).encode(),b'sources')
+ess=chiffrer(lire(f'{S}/essai.js').replace('__CLE_ALBUMS__',ca).encode(),b'essai'); ecrire(f'{O}/essai.html',lire(f'{ICI}/essai.html'))
 # --- polices et icônes
 R={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD','latin-ext':'U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+2113'}
 fc='';pol=[]
@@ -47,7 +54,7 @@ e=lire(f'{S}/ecran.html'); st=re.findall(r'<style>.*?</style>',e,re.S); assert l
 styles='\n'.join(x.replace('<style>','<style data-code>') for x in st[:3])
 ecran=re.search(r'<main class="scene" id="code">.*?</main>',e,re.S)[0].replace('id="code"','id="code" hidden').replace('icone.svg','icones/icone.svg')
 sel=d(b'sel',code.encode())[:16]; kek=hashlib.pbkdf2_hmac('sha256',code.encode(),sel,TOURS,32); iv=d(b'ivcle',code.encode())[:12]
-conf=J({'sel':b(sel),'tours':TOURS,'cle':b(iv+AESGCM(kek).encrypt(iv,maitre,None)),'jeu':jeu,'sources':src})
+conf=J({'sel':b(sel),'tours':TOURS,'cle':b(iv+AESGCM(kek).encrypt(iv,maitre,None)),'jeu':jeu,'sources':src,'essai':ess})
 page=lire(f'{ICI}/coque.html').replace('__STYLES__',styles).replace('__CODE__',ecran).replace('__CONFIG__',conf)
 ecrire(f'{O}/index.html',page)
 v=hashlib.sha256((page+fc).encode()).hexdigest()[:10]
