@@ -1,10 +1,12 @@
+"""Icônes PNG du site et de l'iPhone, depuis icones/icone.svg (même dessin que android/icone-apk.svg).
+python3 icones.py <dépôt>. Ronde sur Android : « maskable » a plus de marge autour de la carte."""
 import sys
 from playwright.sync_api import sync_playwright
-O=sys.argv[1]; s=open(sys.argv[1]+'/icones/icone.svg').read()
+O=sys.argv[1]; s=open(O+'/icones/icone.svg').read()
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for n,t,z in (('icone-180',180,1),('icone-192',192,1),('icone-512',512,1),('icone-maskable-512',512,.84)):
-        g=b.new_page(viewport={'width':t,'height':t}); q=t*z
-        g.set_content(f'<body style="margin:0;height:{t}px;display:grid;place-items:center;background:linear-gradient(#3aa3d0,#12507f)">'+s.replace('width="512" height="512"',f'width="{q}" height="{q}" style="display:block"',1).replace('<rect width="512" height="512" fill="url(#bg)"/>','' if z<1 else '<rect width="512" height="512" fill="url(#bg)"/>'))
+    for n,t,vue in (('icone-180',180,'15 15 78 78'),('icone-192',192,'15 15 78 78'),('icone-512',512,'15 15 78 78'),('icone-maskable-512',512,'6 6 96 96')):
+        g=b.new_page(viewport={'width':t,'height':t}); a='width="512" height="512" viewBox="15 15 78 78"'; assert s.count(a)==1
+        g.set_content('<body style="margin:0;background:#dfc79f">'+s.replace(a,f'width="{t}" height="{t}" viewBox="{vue}" style="display:block"'))
         g.screenshot(path=f'{O}/icones/{n}.png')
     b.close()

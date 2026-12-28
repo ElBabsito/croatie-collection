@@ -75,7 +75,7 @@ textarea::placeholder{color:#75839a}
   <h1>Croatie Collection</h1>
   <form class="cadre" id="form">
     <div class="carte" id="carte">
-      <div class="haut"><p>Chère famille,<br>quel est le&nbsp;code&nbsp;?</p><div class="timbre"><img src="icones/icone.svg" alt="Timbre : une carte dorée avec un voilier"></div></div>
+      <div class="haut"><p>Chère famille,<br>quel est le&nbsp;code&nbsp;?</p><div class="timbre"><img src="icones/icone.svg" alt="Timbre : la carte de la Croatie"></div></div>
       <label for="mots">Les 5 mots, séparés par un espace</label>
       <textarea id="mots" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="écris ici…"></textarea>
       <div class="damier"></div>
@@ -100,7 +100,7 @@ textarea::placeholder{color:#75839a}
 <script>
 (()=>{
 "use strict";
-const C={"sel": "g4jjXoRuSp24qx+wNdvSoA==", "tours": 600000, "cle": "tSK+XUhFfRec7sSjhQ1faolUUJKOd2ef4hmaM5UhKbN+9o4O9Z1TOOo6ru0uVkJfSTqvwIhC9Pi3Dzi5", "jeu": "f/b3cb5462d2dc6f25e139.bin", "sources": "f/37c16d00bb7884076ce9.bin", "essai": "f/e883e27514902345806b.bin"};
+const C={"sel": "g4jjXoRuSp24qx+wNdvSoA==", "tours": 600000, "cle": "tSK+XUhFfRec7sSjhQ1faolUUJKOd2ef4hmaM5UhKbN+9o4O9Z1TOOo6ru0uVkJfSTqvwIhC9Pi3Dzi5", "jeu": "f/b3cb5462d2dc6f25e139.bin", "sources": "f/af289221d1e5680bbc3f.bin", "essai": "f/e883e27514902345806b.bin"};
 const $=i=>document.getElementById(i), CLE='croatie-cle', attendre=ms=>new Promise(r=>setTimeout(r,ms));
 const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const mots=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
