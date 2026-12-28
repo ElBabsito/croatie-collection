@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6e7c8">
+<title>Gestion</title>
+<link rel="stylesheet" href="../../polices/polices.css">
+<link rel="icon" href="../../icones/icone.svg">
+<!-- Lecture seule. Aucune donnée ici : le jeu chiffré est ouvert avec la clé déjà présente sur le téléphone.
+     Le dossier « f » du chemin est voulu : le mode hors ligne du jeu (sw.js) laisse passer les adresses en /f/. -->
+<style>
+:root{--ink:#0b1b2e;--sand:#f6e7c8;--or:#ffb627}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#081a33}
+body{margin:0;min-height:100dvh;background:linear-gradient(180deg,#0b2340,#0f3b5f) fixed;color:#fff;font:700 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,b,button{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+h1{font-size:28px;line-height:1.1;margin:0;font-weight:700;overflow-wrap:anywhere}h2{font-size:19px;margin:0}p{margin:0}
+button{font-size:16px;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{background:var(--sand);color:var(--ink);padding:calc(16px + env(safe-area-inset-top)) 0 18px;border-radius:0 0 22px 22px}
+header>div,main{max-width:480px;margin:auto;padding:0 16px}
+main{padding:18px 16px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.l{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.b2{border:1.5px solid #0b1b2e66;border-radius:14px;padding:0 14px;font-size:15px}
+.or{color:var(--ink);background:linear-gradient(180deg,#ffe08a,var(--or));box-shadow:0 5px 0 #c9850a;border-radius:14px;min-height:52px;padding:0 18px}
+.or:disabled{opacity:.6}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px}
+input{height:50px;border-radius:14px;border:1.5px solid #0b1b2e66;background:#fffaf0;color:var(--ink);padding:0 14px;font:700 16px Nunito,system-ui,sans-serif;width:100%}
+.li{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 14px;border-radius:18px;background:#ffffff14;border:1px solid #ffffff2a}
+.li b{font-size:19px;overflow-wrap:anywhere}.li small{font:700 14px Nunito;color:#d5e2ee;display:block}.li>span:last-child{flex:1}
+.av{flex:none;width:48px;height:48px;border-radius:14px;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:700 22px Fredoka}
+.jg{height:8px;border-radius:8px;background:#ffffff26;overflow:hidden;margin:5px 0;display:block}.jg i{display:block;height:8px;background:var(--or)}
+.note{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
+.al{background:var(--sand);color:var(--ink)}
+.tab{display:flex;background:#ffffff14;border-radius:16px;padding:4px}.tab button{flex:1;border-radius:13px;font-size:15px}
+[aria-pressed=true]{background:#fff!important;color:var(--ink)!important}
+.ch{display:flex;gap:8px;flex-wrap:wrap}.ch button{border:1.5px solid #ffffff55;background:#ffffff14;border-radius:22px;padding:0 15px;font-size:15px}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-bottom:10px}
+.k{aspect-ratio:5/7;border-radius:10px;padding:4px;position:relative;min-height:0;width:100%;box-shadow:0 5px 12px #0006}
+.k img,.k .v{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px;background:#26507e}
+.k .x{position:absolute;right:-5px;bottom:-6px;min-width:28px;background:var(--ink);border:2px solid #fff;border-radius:12px;font:700 13px/20px Fredoka;padding:0 5px;text-align:center;color:#fff}
+.k .s{position:absolute;left:8px;top:8px;background:#ffe08a;color:var(--ink);border-radius:8px;font:700 12px/18px Fredoka;padding:0 6px}
+.c{background:#f4f1ea}.pc{background:linear-gradient(160deg,#d9f5df,#7fd492 60%,#c9f0d2)}.r{background:linear-gradient(115deg,#5b7ea6,#cfe3f7,#fff,#8fb3d9,#4a6a8f)}
+.e{background:linear-gradient(115deg,#7b2ff7,#c38bff,#f0d9ff,#9b5cff,#5a1fc4)}.leg{background:linear-gradient(115deg,#a8780e,#ffe28a,#fff6d5,#e0a823,#8a5e05)}
+.m{aspect-ratio:5/7;border-radius:10px;border:2px dashed #ffffff70;display:grid;place-content:center;text-align:center;font-size:13px}.m b{font-size:18px}
+#g{position:fixed;inset:0;background:#04101fe8;display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;z-index:5}
+#g .k{width:min(72vw,300px);border-radius:16px;padding:9px}
+</style>
+</head>
+<body>
+<header><div id="h"></div></header>
+<main id="v"><p class="note">Ouverture…</p></main>
+<div id="g" hidden></div>
+<script>
+(()=>{
+"use strict";
+const $=s=>document.querySelector(s),b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const RN={c:'commune',pc:'peu commune',r:'rare',e:'épique',l:'légendaire'},RC=r=>r==='l'?'leg':r;
+const BASE='https://firestore.googleapis.com/v1/projects/croatie-collection/databases/(default)/documents/albums';
+let cle,fichiers,API,SERIES,CARDS,total,jeton=null,joueurs=[],quand;
+try{jeton=sessionStorage.getItem('croatie-gestion')}catch(e){}
+const garder=t=>{jeton=t;try{t?sessionStorage.setItem('croatie-gestion',t):sessionStorage.removeItem('croatie-gestion')}catch(e){}};
+class Souci extends Error{}
+
+/* --- le jeu chiffré, ouvert avec la clé du téléphone --- */
+const clair=async o=>crypto.subtle.decrypt({name:'AES-GCM',iv:o.subarray(0,12)},cle,o.subarray(12));
+async function fichier(n){
+  let r;try{r=await caches.match(new URL('../../'+n,location.href).href)}catch(e){}
+  if(!r)r=await fetch('../../'+n);if(!r.ok)throw new Souci('Un fichier du jeu ne répond pas. Vérifie le réseau.');
+  return new Uint8Array(await r.arrayBuffer())}
+async function ouvrirJeu(){
+  let k;try{k=localStorage.getItem('croatie-cle')}catch(e){}
+  if(!k)throw new Souci('Ouvre d\'abord le jeu dans ce même navigateur et tape le code famille. Reviens ensuite ici.');
+  cle=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+  const C=JSON.parse((await(await fetch('../../?g='+Date.now(),{cache:'no-store'})).text()).match(/const C=(\{.*?\});/)[1]);
+  const jeu=JSON.parse(new TextDecoder().decode(await clair(await fichier(C.jeu)))),j=jeu.js;fichiers=jeu.fichiers;
+  API=(j.match(/AIza[\w-]{35}/)||[])[0];
+  SERIES=JSON.parse(j.match(/const BASE_SERIES = (\[.*\]);/)[1]);CARDS=JSON.parse(j.match(/const BASE = (\[.*\]);/)[1]);
+  for(const m of j.matchAll(/\{of:"(\w+)",r:"(\w+)"/g)){const b=CARDS.find(c=>c.id===m[1]);if(b)CARDS.push({...b,id:b.id+'-v',r:m[2],v:1})}
+  CARDS.sort((a,b)=>a.n-b.n||(a.v||0)-(b.v||0));total=CARDS.length;
+  if(!API||!total)throw new Souci('Le jeu a changé de forme : la page Gestion est à mettre à jour.')}
+const urls={},oeil=new IntersectionObserver(l=>l.forEach(async x=>{if(!x.isIntersecting)return;const i=x.target;oeil.unobserve(i);const f=i.dataset.f;
+  try{urls[f]=urls[f]||fichier(fichiers[f]).then(clair).then(d=>URL.createObjectURL(new Blob([d],{type:'image/jpeg'})));i.src=await urls[f]}catch(e){delete urls[f]}}),{rootMargin:'300px'});
+const images=()=>document.querySelectorAll('img[data-f]:not([src])').forEach(i=>oeil.observe(i));
+
+/* --- Firebase, uniquement en lecture --- */
+async function connecter(email,password){
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});
+  const d=await r.json();if(!r.ok){const m=d.error&&d.error.message||'';throw new Souci(/TOO_MANY/.test(m)?'Trop d\'essais. Attends quelques minutes.':/INVALID|NOT_FOUND|MISSING/.test(m)?'Adresse ou mot de passe incorrect.':/DISABLED/.test(m)?'Ce compte est désactivé dans Firebase.':'Firebase a refusé : '+m)}
+  garder(d.idToken)}
+const val=f=>{const k=Object.keys(f)[0],v=f[k];return k==='integerValue'||k==='doubleValue'?+v:k==='mapValue'?objet(v.fields):k==='arrayValue'?(v.values||[]).map(val):v};
+const objet=f=>Object.fromEntries(Object.entries(f||{}).map(([k,v])=>[k,val(v)]));
+async function lister(chemin){let page='',l=[];do{
+  const r=await fetch(BASE+chemin+'?pageSize=100'+(page&&'&pageToken='+encodeURIComponent(page)),{headers:{authorization:'Bearer '+jeton},cache:'no-store'});
+  if(r.status===401){garder(null);throw new Souci('Session terminée. Reconnecte-toi.')}
+  if(r.status===403)throw new Souci('403');
+  if(!r.ok)throw new Souci('Firebase ne répond pas (erreur '+r.status+').');
+  const d=await r.json();for(const x of d.documents||[]){const o=objet(x.fields);l.push({id:x.name.split('/').pop(),prenom:o.prenom||'(sans prénom)',col:o.col||{},stats:o.stats||{},maj:o.maj?new Date(o.maj):null})}
+  page=d.nextPageToken||''}while(page);return l}
+const monId=()=>{try{return JSON.parse(new TextDecoder().decode(b64(jeton.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))).user_id}catch(e){return''}};
+
+/* --- affichage --- */
+const n=p=>CARDS.filter(c=>p.col[c.id]>0).length,ex=p=>Object.values(p.col).reduce((a,b)=>a+(+b||0),0);
+const heure=d=>d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const date=d=>{if(!d)return'date inconnue';const j=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()),e=Math.round((j(new Date())-j(d))/864e5);return(e<=0?'aujourd\'hui':e===1?'hier':d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+' à '+heure(d)};
+const jour=i=>{const d=new Date(i+'T12:00');return isNaN(d)?i:d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
+const pl=(q,m)=>q+' '+m+(q>1?'s':'');
+const norme=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const vue=(h,v)=>{$('#h').innerHTML=h;$('#v').innerHTML=v;scrollTo(0,0)};
+const clic=(s,f)=>document.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+const quitter=()=>{garder(null);joueurs=[];entree()};
+
+function entree(msg){vue('<h1>Espace organisateur</h1>',`${msg?`<p class="note al" role="alert">${esc(msg)}</p>`:''}<form id="f" style="display:flex;flex-direction:column;gap:14px">
+<label>Adresse e-mail de gestion<input id="em" type="email" autocomplete="username" required></label>
+<label>Mot de passe<input id="mp" type="password" autocomplete="current-password" required></label><button class="or" id="ok">Voir les joueurs</button></form>
+<p class="note">Cette page ne fait qu'afficher. Elle ne peut rien modifier dans les albums.</p>`);
+$('#f').onsubmit=async e=>{e.preventDefault();const o=$('#ok');o.disabled=true;o.textContent='Connexion…';try{await connecter($('#em').value.trim(),$('#mp').value);await charger()}catch(x){rater(x)}}}
+function rater(x){const m=x instanceof Souci?x.message:'Pas de réponse. Vérifie le réseau puis réessaie.';
+if(m==='403'){const i=monId();vue('<h1>Presque prêt</h1>',`<p class="note al">Connexion réussie, mais ce compte n'a pas encore le droit de voir les albums. Dans Firebase, collection <b>gestion</b>, crée un document avec cet identifiant :</p><p class="note" id="uid" style="font-size:18px;user-select:all;-webkit-user-select:all">${esc(i)}</p><button class="or" id="cp">Copier l'identifiant</button><button class="li" id="re" style="justify-content:center">C'est fait, réessayer</button><button id="qu">Changer de compte</button>`);
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(i);$('#cp').textContent='Copié'}catch(e){$('#cp').textContent='Appuie longtemps sur l\'identifiant'}};$('#re').onclick=()=>charger().catch(rater);$('#qu').onclick=quitter;return}
+if(!API){vue('<h1>Gestion</h1>',`<p class="note al" role="alert">${esc(m)}</p><button class="or" id="re">Réessayer</button>`);$('#re').onclick=()=>location.reload();return}
+if(jeton){vue('<h1>Gestion</h1>',`<p class="note al" role="alert">${esc(m)}</p><button class="or" id="re">Réessayer</button><button id="qu">Quitter</button>`);$('#re').onclick=()=>charger().catch(rater);$('#qu').onclick=quitter;return}
+entree(m)}
+async function charger(){joueurs=(await lister('')).sort((a,b)=>(b.maj||0)-(a.maj||0));quand=new Date();liste()}
+
+function liste(q=''){vue(`<div class="l"><h1>Gestion</h1><span class="l"><button class="b2" id="ac">Actualiser</button><button class="b2" id="qu">Quitter</button></span></div><label style="margin-top:12px">Chercher un joueur<input id="q" type="search" placeholder="Prénom" autocomplete="off"></label>`,'<div class="l" style="font-size:15px"><span id="nb"></span><span>Vu à '+heure(quand)+'</span></div><div id="li" style="display:flex;flex-direction:column;gap:10px"></div>');
+const maj=()=>{const t=norme($('#q').value),l=joueurs.filter(p=>norme(p.prenom).includes(t));$('#nb').textContent=pl(l.length,'joueur');
+$('#li').innerHTML=l.map(p=>`<button class="li" data-i="${esc(p.id)}"><span class="av">${esc([...p.prenom][0].toUpperCase())}</span><span><span class="l"><b>${esc(p.prenom)}</b><b style="font-size:16px;flex:none">${n(p)} / ${total}</b></span><span class="jg"><i style="width:${n(p)/total*100}%"></i></span><small>${pl(p.stats.packs||0,'booster')} · ${date(p.maj)}</small></span></button>`).join('')||`<p class="note">${joueurs.length?'Aucun joueur avec ce prénom.':'Aucun joueur pour le moment.'}</p>`;
+clic('#li [data-i]',b=>fiche(joueurs.find(p=>p.id===b.dataset.i),$('#q').value))};
+$('#q').value=q;$('#q').oninput=maj;maj();$('#ac').onclick=()=>{$('#ac').textContent='…';charger().catch(rater)};$('#qu').onclick=quitter}
+
+function fiche(p,q,copie){const o=copie||p,tete=copie?`Copie du ${jour(copie.id)}`:`Enregistré ${date(p.maj)}`;let filtre='tout';
+vue(`<button id="re">‹ ${copie?'Album de '+esc(p.prenom):'Joueurs'}</button><h1>Album de ${esc(p.prenom)}</h1><p style="font-size:15px">${n(o)} cartes sur ${total} · ${pl(o.stats.packs||0,'booster')} · ${pl(ex(o),'exemplaire')}<br>${esc(tete)}</p>`,
+`${copie?'<p class="note al">Tu regardes une ancienne copie, pas l\'album actuel.</p>':'<div class="tab"><button data-t="c" aria-pressed="true">Collection</button><button data-t="s" aria-pressed="false">Sauvegardes</button></div>'}<div id="p" style="display:flex;flex-direction:column;gap:12px"></div>`);
+$('#re').onclick=()=>copie?fiche(p,q):liste(q);
+const collection=()=>{$('#p').innerHTML=`<div class="ch">${[['tout','Toutes'],['oui','Possédées'],['non','Manquantes']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===filtre}">${t}</button>`).join('')}</div>`+SERIES.map(s=>{const l=CARDS.filter(c=>c.s===s.id),w=l.filter(c=>filtre==='tout'||(o.col[c.id]>0)===(filtre==='oui'));return w.length?`<div class="l"><h2>${esc(s.name)}</h2><b>${l.filter(c=>o.col[c.id]>0).length} / ${l.length}</b></div><div class="gr">${w.map(c=>{const x=o.col[c.id]||0;return x>0?`<button class="k ${RC(c.r)}" data-c="${esc(c.id)}"><img data-f="${esc(c.img)}" alt="${esc(c.place)}, n° ${c.n}" style="object-position:${esc(c.pos||'center')}">${c.v?'<span class="s">★</span>':''}${x>1?`<span class="x">×${x}</span>`:''}</button>`:`<div class="m"><b>n° ${c.n}${c.v?' ★':''}</b>manque</div>`}).join('')}</div>`:''}).join('')+(filtre==='oui'&&!n(o)?'<p class="note">Aucune carte pour le moment.</p>':'')+(copie?'':`<p class="note" style="font-size:13px">Identifiant dans Firebase : ${esc(p.id)}</p>`);
+clic('#p [data-f]:not(img)',b=>{filtre=b.dataset.f;collection()});clic('#p [data-c]',b=>grande(CARDS.find(c=>c.id===b.dataset.c),o));images()};
+const sauv=async()=>{$('#p').innerHTML='<p class="note">Lecture des copies…</p>';let l;try{l=(await lister('/'+encodeURIComponent(p.id)+'/copies')).sort((a,b)=>a.id<b.id?1:-1)}catch(x){return rater(x)}
+if(!$('[data-t=s][aria-pressed=true]'))return;
+$('#p').innerHTML=`<div class="note"><b>Album actuel</b><br>${n(p)} cartes, ${pl(p.stats.packs||0,'booster')}, ${date(p.maj)}</div><h2>Copies de secours</h2>`+(l.map((c,i)=>{const d=n(c)-n(p);return`<button class="li" data-k="${i}"><span><span class="l"><b style="font-size:17px">${esc(jour(c.id))}</b><b style="font-size:15px;flex:none">${d?(d>0?'+':'−')+Math.abs(d):'pareil'}</b></span><small>${n(c)} cartes, ${pl(c.stats.packs||0,'booster')}</small></span></button>`}).join('')||'<p class="note">Pas encore de copie pour ce joueur.</p>');
+clic('#p [data-k]',b=>fiche(p,q,l[+b.dataset.k]))};
+clic('.tab button',b=>{document.querySelectorAll('.tab button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.dataset.t==='c'?collection():sauv()});collection()}
+function grande(c,o){const x=o.col[c.id],g=$('#g');g.innerHTML=`<div class="k ${RC(c.r)}"><img data-f="${esc(c.img)}" alt="" style="object-position:${esc(c.pos||'center')}"></div><div><h2>${esc(c.place)}, n° ${c.n}${c.v?' ★':''}</h2><p>Carte ${RN[c.r]||''}, ${pl(x,'exemplaire')}</p></div><button class="or">Fermer</button>`;g.hidden=false;images();g.onclick=()=>{g.hidden=true};g.querySelector('button').focus()}
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#g').hidden=true});
+(async()=>{try{await ouvrirJeu();if(jeton)await charger();else entree()}catch(x){rater(x instanceof Souci?x:new Souci(API?'Pas de réponse. Vérifie le réseau puis réessaie.':'Le jeu n\'a pas pu s\'ouvrir ici. Ouvre-le une fois normalement, puis reviens.'))}})();
+})();
+</script>
+</body>
+</html>
