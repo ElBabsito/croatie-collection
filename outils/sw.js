@@ -2,7 +2,7 @@
    Les photos chiffrées sont gardées par la page elle-même (cache « croatie-fichiers »).
    Même adresse que d'autres jeux : on ne supprime QUE nos propres caches « croatie-coque- ». */
 const COQUE='croatie-coque-__VERSION__';
-const FICHIERS=['./','manifest.webmanifest','polices/polices.css',__POLICES__,'icones/icone.svg','icones/icone-180.png','icones/icone-192.png','icones/icone-512.png'];
+const FICHIERS=['./','manifest.webmanifest','polices/manuscrit.css',__POLICES__,'icones/icone.svg','icones/icone-180.png','icones/icone-192.png','icones/icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(COQUE).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n.startsWith('croatie-coque-')&&n!==COQUE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

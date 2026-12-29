@@ -32,13 +32,13 @@ t=re.sub(r'<button class="btn ghost sm" id="skip"[^>]*>.*?</button>','',t); a=t.
 nu={x:lire(f'{S}/nuage.{x}') for x in ('js','css','html')}; ca=lire(f'{S}/cle-albums.txt').strip(); assert len(ca)==48
 t=rempl(t,'</style>',nu['css']+'</style>'); t=rempl(t,'<div class="toast" id="toast"></div>',nu['html']+'<div class="toast" id="toast"></div>')
 t=rempl(t,'<i id="pb" style="width:0"></i></div>','<i id="pb" style="width:0"></i></div><div class="nu-etat" id="nuEtat"></div>')
-t=rempl(t,'<div class="legend"><h3>Tes stats</h3>','<div class="legend"><h3>Ma sauvegarde</h3><div id="nuInfos"></div></div>\n    <div class="legend"><h3>Tes stats</h3>')
+t=rempl(t,'<!-- SAUVEGARDE -->','<div class="legend"><h3>Ma sauvegarde</h3><div id="nuInfos"></div></div>')
 t=rempl(t,'updateProg();\n</script>','updateProg();\n'+nu['js'].replace('__CLE_ALBUMS__',ca)+'</script>')
 # --- onglet Échanges
 ec={x:lire(f'{S}/{x}') for x in ('cadres.css','echanges.css','echanges.html','echanges.js','enveloppe.css','enveloppe.js','carnet.css')}
 t=rempl(t,'</style>',ec['cadres.css']+ec['echanges.css']+ec['enveloppe.css']+ec['carnet.css']+'</style>'); t=rempl(t,'<div class="toast" id="toast"></div>',ec['echanges.html']+'<div class="toast" id="toast"></div>')
-t=rempl(t,'  <!-- INFOS -->','  <section class="view" id="v-echanges"></section>\n\n  <!-- INFOS -->')
-t=rempl(t,'  <button data-v="infos">','  <button data-v="echanges"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v9H3zM3 5l6.5 5L16 5M8 17.5v2h13v-9h-2"/></svg></span>Échanges<span class="ec-pt" id="ecPt"></span></button>\n  <button data-v="infos">')
+t=rempl(t,'  <!-- ONGLET ECHANGES -->','  <section class="view" id="v-echanges"></section>')
+t=rempl(t,'  <!-- BOUTON ECHANGES -->','  <button data-v="echanges"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v9H3zM3 5l6.5 5L16 5M8 17.5v2h13v-9h-2"/></svg></span>Échanges<span class="ec-pt" id="ecPt"></span></button>')
 i=t.rindex('</script>'); t=t[:i]+ec['enveloppe.js']+ec['echanges.js']+t[i:]
 css=t[t.index('<style>')+7:t.index('</style>')]; corps=t[t.index('<body>')+6:t.index('<script>')]; js=t[t.index('<script>')+8:t.index('</script>')]
 assert '__' not in re.sub(r'__proto__','',js) or not re.search(r'__[A-Z0-9]+__',js)
@@ -51,12 +51,12 @@ ecrire(f'{O}/essai/f/index.html',h.replace("fetch('./'","fetch('../../'").replac
 # --- polices et icônes
 R={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD','latin-ext':'U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+2113'}
 fc='';pol=[]
-for nom,pk,f,g in (('Caveat','@fontsource/caveat','caveat-%s-700-normal','600 700'),('Fredoka','@fontsource-variable/fredoka','fredoka-%s-wght-normal','300 700'),('Nunito','@fontsource-variable/nunito','nunito-%s-wght-normal','200 1000')):
+for nom,pk,f,g in (('Caveat','@fontsource/caveat','caveat-%s-700-normal','600 700'),('Patrick','@fontsource/patrick-hand','patrick-hand-%s-400-normal','1 1000')): # 1 1000 : une seule épaisseur, le téléphone n'invente pas de faux gras
     for r in R:
         n=(f%r)+'.woff2'; ecrire(f'{O}/polices/{n}',open(f'{N}/{pk}/files/{n}','rb').read()); pol.append('polices/'+n)
-        fc+=f"@font-face{{font-family:{nom};font-weight:{g};font-display:swap;src:url({n}) format('woff2');unicode-range:{R[r]}}}\n"
+        fc+=f"@font-face{{font-family:{nom};font-weight:{g};font-display:swap;{'size-adjust:112%;' if nom=='Patrick' else ''}src:url({n}) format('woff2');unicode-range:{R[r]}}}\n"
     ecrire(f'{O}/polices/LICENCE-{nom}.txt',lire(f'{N}/{pk}/LICENSE'))
-ecrire(f'{O}/polices/polices.css',fc); ecrire(f'{O}/icones/icone.svg',lire(f'{S}/icone.svg'))
+ecrire(f'{O}/polices/manuscrit.css',fc); ecrire(f'{O}/icones/icone.svg',lire(f'{S}/icone.svg'))
 # --- la coque : écran du code, sans boutons de test
 e=lire(f'{S}/ecran.html'); st=re.findall(r'<style>.*?</style>',e,re.S); assert len(st)==4
 styles='\n'.join(x.replace('<style>','<style data-code>') for x in st[:3])

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6e7c8">
 <title>Gestion</title>
-<link rel="stylesheet" href="../../polices/polices.css">
+<link rel="stylesheet" href="../../polices/manuscrit.css">
 <link rel="icon" href="../../icones/icone.svg">
 <!-- Lecture seule. Aucune donnée ici : le jeu chiffré est ouvert avec la clé déjà présente sur le téléphone.
      Le dossier « f » du chemin est voulu : le mode hors ligne du jeu (sw.js) laisse passer les adresses en /f/. -->
@@ -16,8 +16,8 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{background:#081a33}
-body{margin:0;min-height:100dvh;background:linear-gradient(180deg,#0b2340,#0f3b5f) fixed;color:#fff;font:700 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,b,button{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+body{margin:0;min-height:100dvh;background:linear-gradient(180deg,#0b2340,#0f3b5f) fixed;color:#fff;font:700 16px/1.4 Patrick,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,b,button{font-family:Patrick,system-ui,sans-serif;font-weight:600}
 h1{font-size:28px;line-height:1.1;margin:0;font-weight:700;overflow-wrap:anywhere}h2{font-size:19px;margin:0}p{margin:0}
 button{font-size:16px;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;padding:0}
 button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
@@ -29,10 +29,10 @@ main{padding:18px 16px calc(40px + env(safe-area-inset-bottom));display:flex;fle
 .or{color:var(--ink);background:linear-gradient(180deg,#ffe08a,var(--or));box-shadow:0 5px 0 #c9850a;border-radius:14px;min-height:52px;padding:0 18px}
 .or:disabled{opacity:.6}
 label{display:flex;flex-direction:column;gap:6px;font-size:15px}
-input{height:50px;border-radius:14px;border:1.5px solid #0b1b2e66;background:#fffaf0;color:var(--ink);padding:0 14px;font:700 16px Nunito,system-ui,sans-serif;width:100%}
+input{height:50px;border-radius:14px;border:1.5px solid #0b1b2e66;background:#fffaf0;color:var(--ink);padding:0 14px;font:700 16px Patrick,system-ui,sans-serif;width:100%}
 .li{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 14px;border-radius:18px;background:#ffffff14;border:1px solid #ffffff2a}
-.li b{font-size:19px;overflow-wrap:anywhere}.li small{font:700 14px Nunito;color:#d5e2ee;display:block}.li>span:last-child{flex:1}
-.av{flex:none;width:48px;height:48px;border-radius:14px;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:700 22px Fredoka}
+.li b{font-size:19px;overflow-wrap:anywhere}.li small{font:700 14px Patrick;color:#d5e2ee;display:block}.li>span:last-child{flex:1}
+.av{flex:none;width:48px;height:48px;border-radius:14px;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:700 22px Patrick}
 .jg{height:8px;border-radius:8px;background:#ffffff26;overflow:hidden;margin:5px 0;display:block}.jg i{display:block;height:8px;background:var(--or)}
 .note{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
 .al{background:var(--sand);color:var(--ink)}
@@ -42,8 +42,8 @@ input{height:50px;border-radius:14px;border:1.5px solid #0b1b2e66;background:#ff
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-bottom:10px}
 .k{aspect-ratio:5/7;border-radius:10px;padding:4px;position:relative;min-height:0;width:100%;box-shadow:0 5px 12px #0006}
 .k img,.k .v{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px;background:#26507e}
-.k .x{position:absolute;right:-5px;bottom:-6px;min-width:28px;background:var(--ink);border:2px solid #fff;border-radius:12px;font:700 13px/20px Fredoka;padding:0 5px;text-align:center;color:#fff}
-.k .s{position:absolute;left:8px;top:8px;background:#ffe08a;color:var(--ink);border-radius:8px;font:700 12px/18px Fredoka;padding:0 6px}
+.k .x{position:absolute;right:-5px;bottom:-6px;min-width:28px;background:var(--ink);border:2px solid #fff;border-radius:12px;font:700 13px/20px Patrick;padding:0 5px;text-align:center;color:#fff}
+.k .s{position:absolute;left:8px;top:8px;background:#ffe08a;color:var(--ink);border-radius:8px;font:700 12px/18px Patrick;padding:0 6px}
 .c{background:#f4f1ea}.pc{background:linear-gradient(160deg,#d9f5df,#7fd492 60%,#c9f0d2)}.r{background:linear-gradient(115deg,#5b7ea6,#cfe3f7,#fff,#8fb3d9,#4a6a8f)}
 .e{background:linear-gradient(115deg,#7b2ff7,#c38bff,#f0d9ff,#9b5cff,#5a1fc4)}.leg{background:linear-gradient(115deg,#a8780e,#ffe28a,#fff6d5,#e0a823,#8a5e05)}
 .m{aspect-ratio:5/7;border-radius:10px;border:2px dashed #ffffff70;display:grid;place-content:center;text-align:center;font-size:13px}.m b{font-size:18px}
