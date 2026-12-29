@@ -6,11 +6,11 @@
 <title>Croatie Collection</title>
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b2340">
+<meta name="theme-color" content="#fbf6ec">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Croatie">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
@@ -67,10 +67,17 @@ textarea::placeholder{color:#75839a}
 #depart img{width:120px;border-radius:24%}
 @keyframes arrive{from{transform:translateY(60px) scale(.5);opacity:0}}
 </style>
-<style data-code>body{padding-top:env(safe-area-inset-top)}.scene{min-height:calc(100svh - 24px)}#reseau p{margin:0;font-size:17px;max-width:30ch}#reseau,#album,#depart{justify-content:center}</style>
+<style data-code>body{padding-top:env(safe-area-inset-top)}.scene{min-height:calc(100svh - 24px)}#reseau p{margin:0;font-size:17px;max-width:30ch}#reseau,#album,#depart{justify-content:center}
+:root{color-scheme:light}html{background:#fbf6ec}body{color:#2b3f6b}
+.fond{background:radial-gradient(circle at 2px 2px,#2b3f6b1f 1px,#0000 1.3px) 0 0/14px 14px,#fbf6ec}
+.scene h1,.scene h2{font:700 46px/1 Caveat,cursive;color:#2b3f6b}
+.carte{background:#fffefa;color:#2b3f6b;border-radius:3px;box-shadow:0 1px 2px #2b3f6b33,0 8px 18px #2b3f6b33}
+#album img,#depart img{box-shadow:0 8px 20px #4a351a40}
+.or{box-shadow:0 6px 0 #c9850a,0 10px 18px #4a351a40}button:focus-visible{outline-color:#2b3f6b}
+#msg.non{background:#c4202f;color:#fff}</style>
 </head>
 <body>
-<div class="fond" aria-hidden="true"><div class="soleil"></div><div class="mer"></div></div>
+<div class="fond" aria-hidden="true"></div>
 <main class="scene" id="code" hidden>
   <h1>Croatie Collection</h1>
   <form class="cadre" id="form">
@@ -100,7 +107,7 @@ textarea::placeholder{color:#75839a}
 <script>
 (()=>{
 "use strict";
-const C={"sel": "g4jjXoRuSp24qx+wNdvSoA==", "tours": 600000, "cle": "tSK+XUhFfRec7sSjhQ1faolUUJKOd2ef4hmaM5UhKbN+9o4O9Z1TOOo6ru0uVkJfSTqvwIhC9Pi3Dzi5", "jeu": "f/294283f6887fcb5eae16.bin", "sources": "f/514318bdb1ded5015352.bin", "essai": "f/1d59b5f6d71c5fdf6e8c.bin"};
+const C={"sel": "g4jjXoRuSp24qx+wNdvSoA==", "tours": 600000, "cle": "tSK+XUhFfRec7sSjhQ1faolUUJKOd2ef4hmaM5UhKbN+9o4O9Z1TOOo6ru0uVkJfSTqvwIhC9Pi3Dzi5", "jeu": "f/13b669514fcc1406cea2.bin", "sources": "f/c976503b63c0edbc7a14.bin", "essai": "f/1d59b5f6d71c5fdf6e8c.bin"};
 const $=i=>document.getElementById(i), CLE='croatie-cle', attendre=ms=>new Promise(r=>setTimeout(r,ms));
 const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const mots=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
@@ -133,7 +140,7 @@ async function chargerJeu(brut){
 }
 function photos(cle,liste){
   const url={}, encours={}, file=[], tous=Object.keys(liste); let actifs=0, essais={};
-  const VIDE='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#26507e"/></svg>');
+  const VIDE='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#e8dfc9"/></svg>');
   const poser=f=>{for(const a of ['src','href','poster'])document.querySelectorAll(`[${a}$="#${f}"]`).forEach(e=>e.setAttribute(a,url[f]))};
   const demander=(f,vite)=>{
     if(encours[f]){if(vite&&!encours[f].parti){const i=file.indexOf(f);if(i>0){file.splice(i,1);file.unshift(f)}}return encours[f].p}
