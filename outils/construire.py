@@ -40,6 +40,8 @@ jeu=chiffrer(J({'css':css,'html':corps,'js':js,'fichiers':fich}).encode(),b'jeu'
 # sources, chiffrées elles aussi, pour pouvoir reprendre le travail avec le seul code
 src=chiffrer(J({f:lire(f'{S}/{f}') for f in ('template-feux-artifice.html','data/cards.json','data/series.json','data/marqueurs.json','ecran.html','icone.svg','nuage.js','nuage.css','nuage.html','cle-albums.txt','essai.js')}).encode(),b'sources')
 ess=chiffrer(lire(f'{S}/essai.js').replace('__CLE_ALBUMS__',ca).encode(),b'essai'); ecrire(f'{O}/essai.html',lire(f'{ICI}/essai.html'))
+h=lire(f'{ICI}/essai.html'); assert h.count("fetch('./'")==1==h.count('fetch(C.essai)') # essai/f/ : adresse que sw.js laisse passer
+ecrire(f'{O}/essai/f/index.html',h.replace("fetch('./'","fetch('../../'").replace('fetch(C.essai)',"fetch('../../'+C.essai)"))
 # --- polices et icônes
 R={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD','latin-ext':'U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+2113'}
 fc='';pol=[]
