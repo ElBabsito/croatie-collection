@@ -35,16 +35,16 @@ t=rempl(t,'<i id="pb" style="width:0"></i></div>','<i id="pb" style="width:0"></
 t=rempl(t,'<!-- SAUVEGARDE -->','<div class="legend"><h3>Ma sauvegarde</h3><div id="nuInfos"></div></div>')
 t=rempl(t,'updateProg();\n</script>','updateProg();\n'+nu['js'].replace('__CLE_ALBUMS__',ca)+'</script>')
 # --- onglet Échanges
-ec={x:lire(f'{S}/{x}') for x in ('cadres.css','echanges.css','echanges.html','echanges.js','enveloppe.css','enveloppe.js','carnet.css')}
-t=rempl(t,'</style>',ec['cadres.css']+ec['echanges.css']+ec['enveloppe.css']+ec['carnet.css']+'</style>'); t=rempl(t,'<div class="toast" id="toast"></div>',ec['echanges.html']+'<div class="toast" id="toast"></div>')
+ec={x:lire(f'{S}/{x}') for x in ('cadres.css','echanges.css','echanges.html','echanges.js','enveloppe.css','enveloppe.js','carnet.css','pictos.css')}
+t=rempl(t,'</style>',ec['cadres.css']+ec['echanges.css']+ec['enveloppe.css']+ec['carnet.css']+ec['pictos.css']+'</style>'); t=rempl(t,'<div class="toast" id="toast"></div>',ec['echanges.html']+'<div class="toast" id="toast"></div>')
 t=rempl(t,'  <!-- ONGLET ECHANGES -->','  <section class="view" id="v-echanges"></section>')
-t=rempl(t,'  <!-- BOUTON ECHANGES -->','  <button data-v="echanges"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v9H3zM3 5l6.5 5L16 5M8 17.5v2h13v-9h-2"/></svg></span>Échanges<span class="ec-pt" id="ecPt"></span></button>')
+t=rempl(t,'  <!-- BOUTON ECHANGES -->','  <button data-v="echanges"><span class="ic"><u class="pi pi-echanges" aria-hidden="true"></u><u class="pi pi-echanges-c" aria-hidden="true"></u></span>Échanges<span class="ec-pt" id="ecPt"></span></button>')
 i=t.rindex('</script>'); t=t[:i]+ec['enveloppe.js']+ec['echanges.js']+t[i:]
 css=t[t.index('<style>')+7:t.index('</style>')]; corps=t[t.index('<body>')+6:t.index('<script>')]; js=t[t.index('<script>')+8:t.index('</script>')]
 assert '__' not in re.sub(r'__proto__','',js) or not re.search(r'__[A-Z0-9]+__',js)
 jeu=chiffrer(J({'css':css,'html':corps,'js':js,'fichiers':fich}).encode(),b'jeu')
 # sources, chiffrées elles aussi, pour pouvoir reprendre le travail avec le seul code
-src=chiffrer(J({f:lire(f'{S}/{f}') for f in ('template-feux-artifice.html','data/cards.json','data/series.json','data/marqueurs.json','ecran.html','icone.svg','nuage.js','nuage.css','nuage.html','cle-albums.txt','essai.js','cadres.css','echanges.css','echanges.html','echanges.js','enveloppe.css','enveloppe.js','carnet.css')}).encode(),b'sources')
+src=chiffrer(J({f:lire(f'{S}/{f}') for f in ('template-feux-artifice.html','data/cards.json','data/series.json','data/marqueurs.json','ecran.html','icone.svg','nuage.js','nuage.css','nuage.html','cle-albums.txt','essai.js','cadres.css','echanges.css','echanges.html','echanges.js','enveloppe.css','enveloppe.js','carnet.css','pictos.css','pictos-regles.css','pictos-dessins.py','pictos-rendu.py')}).encode(),b'sources')
 ess=chiffrer(lire(f'{S}/essai.js').replace('__CLE_ALBUMS__',ca).encode(),b'essai'); ecrire(f'{O}/essai.html',lire(f'{ICI}/essai.html'))
 h=lire(f'{ICI}/essai.html'); assert h.count("fetch('./'")==1==h.count('fetch(C.essai)') # essai/f/ : adresse que sw.js laisse passer
 ecrire(f'{O}/essai/f/index.html',h.replace("fetch('./'","fetch('../../'").replace('fetch(C.essai)',"fetch('../../'+C.essai)"))
